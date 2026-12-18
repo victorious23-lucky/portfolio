@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Portfolio of Victorious Chepchirchir Korir, Software Engineer and Web Developer.">
+    <title>Victorious Korir | Software Engineer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Manrope:wght@700;800&amp;display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --navy: #07182f;
+            --blue: #8ec8ff;
+            --white: #f8fbff;
+            --muted: #b9c5d6;
+            --border: rgba(255, 255, 255, 0.13);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            min-height: 100vh;
+            overflow-x: hidden;
+            font-family: "DM Sans", sans-serif;
+            color: var(--white);
+            background:
+                radial-gradient(circle at 85% 20%, rgba(39, 125, 206, 0.18), transparent 24rem),
+                radial-gradient(circle at 10% 90%, rgba(39, 125, 206, 0.10), transparent 22rem),
+                var(--navy);
+        }
+
+        .page-shell {
+            position: relative;
+            min-height: 100vh;
+            isolation: isolate;
+        }
+
+        .page-shell::before {
+            content: "";
+            position: absolute;
+            z-index: -1;
+            top: 18%;
+            right: -10rem;
+            width: 28rem;
+            height: 28rem;
+            border: 1px solid rgba(142, 200, 255, 0.08);
+            border-radius: 50%;
+            box-shadow:
+                0 0 0 4rem rgba(142, 200, 255, 0.025),
+                0 0 0 8rem rgba(142, 200, 255, 0.018);
+        }
+
+        .container {
+            width: min(1180px, calc(100% - 48px));
+            margin-inline: auto;
+        }
+
+        .navbar {
+            height: 92px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 11px;
+            color: var(--white);
+            text-decoration: none;
+            font-family: "Manrope", sans-serif;
+            font-size: 1.05rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+        }
+
+        .brand-mark {
+            width: 38px;
+            height: 38px;
+            border: 1px solid rgba(142, 200, 255, 0.35);
+            border-radius: 50%;
+            background: rgba(142, 200, 255, 0.08);
+            object-fit: cover;
+            object-position: center 22%;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 34px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--muted);
+            text-decoration: none;
+            font-size: 0.92rem;
+            font-weight: 600;
+            transition: color 180ms ease;
+        }
+
+        .nav-links a:hover,
+        .nav-links a:focus-visible {
+            color: var(--white);
+        }
+
+        .nav-links .nav-contact {
+            color: var(--white);
+            padding: 11px 17px;
+            border: 1px solid var(--border);
+            border-radius: 999px;
+        }
+
+        .hero {
+            min-height: calc(100vh - 92px);
+            display: grid;
+            grid-template-columns: minmax(0, 1.05fr) minmax(360px, 0.95fr);
+            align-items: center;
+            gap: 44px;
+            padding: 38px 0 64px;
+        }
+
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 22px;
+            color: var(--blue);
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+        }
+
+        .eyebrow::before {
+            content: "";
+            width: 34px;
+            height: 1px;
+            background: var(--blue);
+        }
+
+        h1 {
+            max-width: 670px;
+            margin-bottom: 22px;
+            font-family: "Manrope", sans-serif;
+            font-size: clamp(3.25rem, 6vw, 5.8rem);
+            line-height: 0.98;
+            letter-spacing: -0.065em;
+        }
+
+        h1 span {
+            display: block;
+            color: var(--blue);
+        }
+
+        .intro {
+            max-width: 610px;
+            color: var(--muted);
+            font-size: clamp(1rem, 1.35vw, 1.14rem);
+            line-height: 1.75;
+        }
+
+        .actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            margin-top: 34px;
+        }
+
+        .button {
+            min-height: 52px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            padding: 0 20px;
+            border: 1px solid transparent;
+            border-radius: 10px;
+            color: var(--navy);
+            background: var(--blue);
+            text-decoration: none;
+            font-size: 0.92rem;
+            font-weight: 700;
+            transition: transform 180ms ease, background 180ms ease, border-color 180ms ease;
+        }
+
+        .button:hover,
+        .button:focus-visible {
+            transform: translateY(-3px);
+            background: #b1d7ff;
+        }
+
+        .button-secondary {
+            color: var(--white);
+            border-color: var(--border);
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .button-secondary:hover,
+        .button-secondary:focus-visible {
+            border-color: rgba(142, 200, 255, 0.5);
+            background: rgba(255, 255, 255, 0.09);
+        }
+
+        .button svg {
+            width: 17px;
+            height: 17px;
+        }
+
+        .profile-column {
+            position: relative;
+            display: flex;
+            justify-content: flex-end;
+        }
+
+        .profile-frame {
+            position: relative;
+            width: min(460px, 100%);
+            aspect-ratio: 4 / 5;
+        }
+
+        .profile-frame::before {
+            content: "";
+            position: absolute;
+            inset: 42px -24px -18px 38px;
+            border: 1px solid rgba(142, 200, 255, 0.20);
+            border-radius: 28px;
+        }
+
+        .profile-frame::after {
+            content: "";
+            position: absolute;
+            left: -28px;
+            bottom: 52px;
+            width: 56px;
+            height: 56px;
+            border: 1px solid rgba(142, 200, 255, 0.28);
+            border-radius: 50%;
+            background: rgba(7, 24, 47, 0.85);
+        }
+
+        .profile-frame img {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            height: 100%;
+            display: block;
+            object-fit: cover;
+            object-position: center 22%;
+            border: 1px solid var(--border);
+            border-radius: 28px;
+            filter: contrast(1.03) saturate(0.92);
+        }
+
+        .availability {
+            position: absolute;
+            z-index: 2;
+            right: -18px;
+            bottom: 30px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 13px 16px;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            background: rgba(7, 24, 47, 0.92);
+            backdrop-filter: blur(12px);
+            box-shadow: 0 18px 50px rgba(0, 0, 0, 0.25);
+            font-size: 0.82rem;
+            font-weight: 700;
+        }
+
+        .status-dot {
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            background: #72d6a2;
+            box-shadow: 0 0 0 5px rgba(114, 214, 162, 0.10);
+        }
+
+        @media (max-width: 900px) {
+            .hero {
+                grid-template-columns: 1fr 0.75fr;
+                gap: 24px;
+            }
+
+            h1 {
+                font-size: clamp(3rem, 8vw, 4.8rem);
+            }
+
+            .profile-frame {
+                max-width: 360px;
+            }
+
+            .availability {
+                right: -8px;
+            }
+        }
+
+        @media (max-width: 720px) {
+            .container {
+                width: min(100% - 36px, 560px);
+            }
+
+            .navbar {
+                height: 78px;
+            }
+
+            .nav-links li:not(:last-child) {
+                display: none;
+            }
+
+            .hero {
+                min-height: auto;
+                grid-template-columns: 1fr;
+                padding: 34px 0 54px;
+            }
+
+            h1 {
+                font-size: clamp(3.15rem, 14vw, 4.5rem);
+            }
+
+            .intro {
+                line-height: 1.65;
+            }
+
+            .profile-column {
+                justify-content: center;
+                margin-top: 18px;
+            }
+
+            .profile-frame {
+                width: min(420px, calc(100% - 18px));
+            }
+
+            .profile-frame::before {
+                inset: 30px -12px -12px 24px;
+            }
+
+            .availability {
+                right: -5px;
+                bottom: 18px;
+            }
+        }
+
+        @media (max-width: 430px) {
+            .container {
+                width: calc(100% - 28px);
+            }
+
+            .brand {
+                font-size: 0.94rem;
+            }
+
+            .brand-mark {
+                width: 34px;
+                height: 34px;
+            }
+
+            .nav-links .nav-contact {
+                padding: 9px 12px;
+            }
+
+            .actions {
+                display: grid;
+                grid-template-columns: 1fr;
+            }
+
+            .button {
+                width: 100%;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+
+            .button {
+                transition: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="page-shell">
+        <header class="container navbar" aria-label="Main navigation">
+            <a class="brand" href="#" aria-label="Victorious Korir home">
+                <img class="brand-mark" src="assets/victorious-profile.png" alt="" width="38" height="38">
+                <span>Victorious Korir</span>
+            </a>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="#">Home</a></li>
+                    <li><a href="https://github.com/victorious23-lucky" target="_blank" rel="noopener noreferrer">Projects</a></li>
+                    <li><a class="nav-contact" href="https://wa.me/254758721778" target="_blank" rel="noopener noreferrer">Contact</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        <main class="container hero" id="home">
+            <section class="hero-copy" aria-labelledby="hero-title">
+                <p class="eyebrow">Software Engineer</p>
+                <h1 id="hero-title">Victorious <span>Korir.</span></h1>
+                <p class="intro">
+                    I build modern, responsive, and user-friendly digital solutions. I enjoy solving real-world problems through programming, software development, and emerging technologies.
+                </p>
+                <div class="actions" aria-label="Portfolio actions">
+                    <a class="button" href="https://github.com/victorious23-lucky" target="_blank" rel="noopener noreferrer">
+                        View My Projects
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                            <path d="M5 12h14M13 6l6 6-6 6"/>
+                        </svg>
+                    </a>
+                    <a class="button button-secondary" href="assets/Victorious_Korir_CV.pdf" download>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                            <path d="M12 3v12M7 10l5 5 5-5M5 21h14"/>
+                        </svg>
+                        Download CV
+                    </a>
+                    <a class="button button-secondary" href="https://wa.me/254758721778" target="_blank" rel="noopener noreferrer">Contact Me on WhatsApp</a>
+                </div>
+            </section>
+
+            <div class="profile-column">
+                <div class="profile-frame">
+                    <img src="assets/victorious-profile.png" alt="Victorious Chepchirchir Korir" width="900" height="1125">
+                    <div class="availability" aria-label="Availability status">
+                        <span class="status-dot" aria-hidden="true"></span>
+                        Open to opportunities
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+</body>
+</html>
